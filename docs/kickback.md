@@ -57,7 +57,7 @@ Sixteen instruments made of circuits, that are modelled one by one.
 
 #### Usage
 
-```
+```faust
 si.bus(16) : kit80.play : _
 kit80.bass(hit) : _
 ```
@@ -94,7 +94,7 @@ The knobs go from 0 to 1. `play` uses the levels, the other functions do not: al
 
 #### Example
 
-```
+```faust
 kb = library("kickback.lib");
 ba = library("basics.lib");
 // A long bass drum, and a clap
@@ -104,7 +104,7 @@ process = kit.bass(ba.impulsify(button("bass"))) + kit.clap(ba.impulsify(button(
 
 #### Test
 
-```
+```faust
 kb = library("kickback.lib");
 ba = library("basics.lib");
 kit80_test = par(i, 16, ba.time == 100 * (i + 1)) : kb.kit80.play;
@@ -127,7 +127,7 @@ Fifteen instruments of 1978: sines, square waves and noises that decay.
 
 #### Usage
 
-```
+```faust
 si.bus(15) : kit78.play : _
 kit78.bass(hit) : _
 ```
@@ -146,7 +146,7 @@ The instruments are functions of a hit. In the order of `play`: `bass`, `snare`,
 
 #### Test
 
-```
+```faust
 kb = library("kickback.lib");
 ba = library("basics.lib");
 kit78_test = par(i, 15, ba.time == 100 * (i + 1)) : kb.kit78.play;
@@ -160,7 +160,7 @@ Fifteen instruments of 1966.
 
 #### Usage
 
-```
+```faust
 si.bus(15) : kit66.play : _
 kit66.bass(hit) : _
 ```
@@ -177,7 +177,7 @@ The instruments are functions of a hit. In the order of `play`: `bass`, `snare`,
 
 #### Test
 
-```
+```faust
 kb = library("kickback.lib");
 ba = library("basics.lib");
 kit66_test = par(i, 15, ba.time == 100 * (i + 1)) : kb.kit66.play;
@@ -197,7 +197,7 @@ The sequencer, as an environment. `sequencer.play` gives a hit for each of its l
 
 #### Usage
 
-```
+```faust
 sequencer.play(lanes, run, position) : si.bus(lanes)
 sequencer.step(run, position) : _
 ```
@@ -221,7 +221,7 @@ Where:
 
 #### Example
 
-```
+```faust
 kb = library("kickback.lib");
 ba = library("basics.lib");
 // Bass, snare and closed hat
@@ -237,7 +237,7 @@ process = rhythm.play(3, checkbox("run"), 0) : kb.kit78.bass, kb.kit78.snare, kb
 
 #### Test
 
-```
+```faust
 kb = library("kickback.lib");
 sequencer_test = kb.sequencer[level(lane, s) = s % 2 == lane;].play(2, 1, 0) : kb.kit78.bass, kb.kit78.claves :> _;
 ```
