@@ -82,6 +82,7 @@ _ringing(f, tau) = _awake : fi.svf.bp(f, ma.PI * f * tau);
 //****************************** Internal: the circuits of kit80 ******************************
 // A knob that somebody turns, without a click. It starts at its place, and not at 0
 _glide(x) = loop ~ _ with { loop(y) = ba.if(1', y + (1 - ba.tau2pole(0.005)) * (x - y), x); };
+// A level that is even to the ear; a value between two others, by equal ratios
 _taper(x) = x * x;
 _between(low, high, x) = low * pow(high / low, x);
 // The pulse that strikes the circuits: a millisecond
@@ -90,7 +91,8 @@ _pulse(hit) = _strength(hit) * (_count(hit) <= _samples(0.001));
 _edges(tau, p) = s * ba.if(s >= 0, 1, 0.15) with { s = p - 0.7 * _lag(tau, p); };
 // Follows the pulse in 0.1 ms, then falls
 _envelope(tau, p) = loop ~ _ with { up = _lag(0.0001, p); loop(v) = ba.if(up > v, up, v * ba.tau2pole(tau)) : _ended; };
-// An amplifier of one transistor: it bends the sound, that is then given its envelope
+// An amplifier of one transistor: it bends the sound, that is then given its envelope. `_soft` is nearly a hyperbolic tangent, without an
+// exponential, that comes to 1 at 3.
 _soft(x) = ba.if(abs(x) > 3, ma.signum(x), x * (27 + x * x) / (27 + 9 * x * x));
 _swing(drive, envelope, x) = envelope * _soft(drive * x);
 
@@ -98,6 +100,7 @@ _swing(drive, envelope, x) = envelope * _soft(drive * x);
 _square(duty, step, phase) = ba.if(phase < duty, 1, -1) + os.polyblep(step, phase) - os.polyblep(step, ma.frac(phase - duty + 1));
 // The six oscillators that the cowbell, the cymbal and the hats share. They never stop
 _metal(i) = 0.5 * _square(0.4798, step, phase) with {
+  // their frequencies (Hz), then the phase where each one starts: at any other place the machine would sound a little different
   step = ba.take(i + 1, (211.5, 315, 380.7, 538.4, 558.3, 823.6)) / ma.SR;
   start = ba.take(i + 1, (0.8794664144515991, 0.545325517654419, 0.3940688967704773, 0.00035512447357177734, 0.9479634165763855, 0.9954729676246643));
   phase = (\(p).(ma.frac(ba.if(1', p, start) + step))) ~ _;
@@ -178,6 +181,7 @@ _metals = sum(i, 6, _metal(i));
 //--------------------------------------------------------------------------------------------
 declare kit80 license "AGPL-3.0-only";
 kit80 = environment {
+  // The knobs, from 0 to 1
   bassLevel = 0.8;
   bassTone = 0.5;
   bassDecay = 0.5;
@@ -202,18 +206,23 @@ kit80 = environment {
       + tom(0, lt, lc) * at(tomLevel(0)) + tom(1, mt, mc) * at(tomLevel(1)) + tom(2, ht, hc) * at(tomLevel(2)) + rim(rs, cl) * at(rimLevel) + clap(cp, mr) * at(clapLevel)
       + cowbell(cb) * at(cowbellLevel) + cymbal(cy) * at(cymbalLevel) + hat(ch, oh) * at(ba.if(_second(ch, oh), openLevel, closedLevel))
       <: _ - _' : + ~ *(1 - 16 * ma.PI / ma.SR) : *(1.4 * at(volume)) with {
+    // The mix goes through a high pass at 8 Hz, for the pulses have a constant part
     at(level) = _glide(_taper(level));
   };
 
   // A resonator that the pulse strikes. Its pitch falls with the pulse, and a loud sound rings for a shorter time
   bass(hit) = ring + 0.09603 * ring * ring + 0.1997 * edges : _low(_between(471.2, 6564, bassTone)) : *(1.884) with {
     p = _pulse(hit);
+    // What the pulse makes: `edges` strikes the resonator; `push` follows it, and raises the pitch while it lasts (`bend`); `back`: what it
+    // gives when it goes. Without them the drum is at 56 Hz, a little higher in the first tenth of a second.
     edges = _edges(0.0004, p);
     push = \(e).(e + (p - e) * (1 - ba.tau2pole(ba.if(p > e, 0.0001, 0.0017))) : _ended) ~ _;
     back = max(0, _lag(0.002, push) - push);
     bend = min(1, push);
     freq = 56 * (1 + 1.3 * bend) * (1 + 0.045 * _fall(0.11, hit > 0, hit * ba.tau2pole(0.11)));
     ring = (\(y).(2.2 * edges + 2 * back : _awake : fi.svf.bp(freq, 1 / damping(y / 2)))) ~ _;
+    // one over the Q, from the time that the drum rings: `held` by the knob, 18 to 575 ms; `short`, 30 ms, for the part that `clipped`
+    // takes from a loud sound
     damping(y) = (held + (short - held) * clipped) * (1 - 0.4 * bend) with {
       clipped = 1 - ba.if(abs(y) > 3, 1 / max(3, abs(y)), (27 + y * y) / (27 + 9 * y * y));
       held = 1 / (ma.PI * 56 * _between(0.01834, 0.5746, pow(bassDecay, 0.7558)));
@@ -224,6 +233,7 @@ kit80 = environment {
   // Two resonators, and a noise for the wires
   snare(hit) = 1.738 * ((1 - 0.7007 * snareTone) * low + (0.2504 + 0.7895 * snareTone) * high + 0.9498 * pow(snareSnappy, 2.139) * wires) with {
     p = _pulse(hit);
+    // The two modes of the skin (Hz, s), and the wires; `snareTone` goes from the first mode to the second one
     low = _edges(0.0003, p) : _ringing(172, 0.03017 * (1 - 0.1615 * snareTone));
     high = _edges(0.0003, p) : _ringing(339, 0.007111);
     wires = noise(0) : _highpass(1654, 0.8387) : _low(20000) : _lowpass(10630, 0.5006) : *(0.9 * _envelope(0.03487, p)) : _soft;
@@ -233,12 +243,14 @@ kit80 = environment {
   tom(i, hit, conga) = _edges(0.0003, p) : _awake : fi.svf.bp(freq * (1 + of(0.6209, 0.4144) * fall), ma.PI * freq * ring) : (_ + (1 - other) * skin) * gain with {
     blow = _either(hit, conga);
     other = _second(hit, conga);
+    // `of(a, b)`: a for a tom, b for a conga. Then, for the low, the mid and the high one: the pitch (Hz), the time it rings (s), its level
     of(a, b) = ba.if(other, b, a);
     p = _pulse(blow);
     freq = of(ba.take(i + 1, (90.88, 140.3, 187.4)), ba.take(i + 1, (200.1, 283.4, 413.9))) * pow(2, (2 * tomTuning(i) - 1) * of(0.1242, 0.1589));
     ring = of(ba.take(i + 1, (0.08763, 0.05723, 0.04339)), ba.take(i + 1, (0.07687, 0.03825, 0.03408)));
     gain = of(ba.take(i + 1, (1.16, 0.8836, 0.8644)), ba.take(i + 1, (0.9687, 1.038, 0.9466)));
     fall = _fall(sweep, blow > 0, blow * ba.tau2pole(sweep)) with { sweep = of(0.006153, 0.001976); };
+    // a pink noise, from three poles and a constant
     skin = noise(i + 1) <: 0.099046 * fi.pole(0.99765), 0.2965164 * fi.pole(0.963), 1.0526913 * fi.pole(0.57), 0.1848 * _ :> _low(287.8) : *(0.25 * 0.02919 * _envelope(0.08528, p));
   };
 
@@ -246,6 +258,7 @@ kit80 = environment {
     other = _second(hit, claves);
     p = _pulse(_either(hit, claves));
     edges = _edges(0.0002, p);
+    // a claves is one resonator; a rim shot two of them, that a transistor bends
     wood = edges * other : _ringing(2444, 0.006925) : *(1.091);
     stick = edges * (1 - other) <: _ringing(419, 0.02145) + 2.129 * _ringing(1696, 0.003679) : _swing(5.404, _envelope(0.003163, p)) : _highpass(424.6, 0.7) : *(0.7423);
   };
@@ -256,6 +269,8 @@ kit80 = environment {
     other = _second(hit, maracas);
     n = _count(blow);
     h = _strength(blow);
+    // `burst`: three blows, one every 11 ms, each of 3 ms; `tail`: the last hand, after 29 ms, in two parts, one short and one long: the
+    // room
     gap = _samples(0.01115);
     burst = \(e).(ba.if(blow > 0, blow * pole, ba.if((n == gap) | (n == 2 * gap), h, e * pole)) : _ended) ~ _ with { pole = ba.tau2pole(0.002999); };
     tail = 2.997 * (from(0.02297) - from(0.0006918)) + 0.1568 * (from(0.2089) - from(0.0006918)) with {
@@ -263,6 +278,7 @@ kit80 = environment {
     };
     hands = 0.7712 * (_soft(0.9994 * burst * (noise(4) : _bandpass(1600, 0.8001))) + _soft(0.9994 * tail * (noise(4) : _bandpass(1111, 3.997))) + 0.0007598 * (burst + tail));
     shaken = noise(4) : _highpass(5110, 1.161) : *(0.5426 * swell);
+    // maracas: the noise rises for 20 ms, then stops in 2 ms
     swell = \(e).(ba.if(blow > 0, 0, e) : \(e).(ba.if(n <= _samples(0.0203), e + (1 - ba.tau2pole(0.02871)) * (h - e), e * ba.tau2pole(0.002146))) : _ended) ~ _;
   };
 
@@ -275,6 +291,7 @@ kit80 = environment {
     p = _pulse(hit);
     low = _metals : _bandpass(7800, 2.156);
     high = _metals : _bandpass(9955, 0.8868);
+    // `cymbalDecay` is the time of the body; `cymbalTone` lowers the body and the shine, and raises the splash
     body = low : _swing(1.454, _envelope(_between(0.225, 0.7478, cymbalDecay) * (1 + 0.07808 * cymbalTone), p)) : _highpass(2636, 0.7) : *(1 - 0.6991 * cymbalTone);
     shine = high : _swing(1.454, _envelope(0.1785, p)) : _highpass(8928, 0.7) : *(1.176 - 0.6484 * cymbalTone);
     splash = high : _swing(1.454, _envelope(0.05982, p)) : _highpass(5690, 1.6) <: (_ - _low(5690)) * (0.8833 + 1.515 * cymbalTone);
@@ -284,6 +301,7 @@ kit80 = environment {
   hat(closed, open) = ba.if(other, ringing, short) with {
     blow = _either(closed, open);
     other = _second(closed, open);
+    // one noise for both, with a longer envelope for the open one; `held` closes it when its time has come
     sound = _metals : _bandpass(11940, 1.062) : _swing(3.182, _envelope(ba.if(other, _between(0.05795, 0.2782, pow(openDecay, 0.3717)), 0.01766), _pulse(blow)));
     short = sound * (1 - other) : _highpass(8939, 1.047) : *(0.7992);
     ringing = sound * other : _highpass(6820, 1.21) : *(0.6891 * held);
@@ -346,6 +364,7 @@ kit78 = environment {
   play(bd, sd, rs, hh, cy, mr, cl, hb, lb, cg, cb, tb, gs, gl, mb) = bass(bd) + snare(sd) + rim(rs) + hat(hh) + cymbal(cy) + maracas(mr) + claves(cl) + highBongo(hb)
       + lowBongo(lb) + conga(cg) + cowbell(cb) + tambourine(tb) + shortGuiro(gs) + longGuiro(gl) + metalBeat(mb) : *(_glide(volume));
 
+  // The two knobs as ratios, of the pitch and of the times, and the strength of the blow
   high = pow(2, tune / 12);
   long = pow(4, decay);
   struck(hit) = *(0.5 * _strength(hit));
@@ -361,12 +380,15 @@ kit78 = environment {
   highBongo(hit) = skin(600, 0.023, hit);
   lowBongo(hit) = skin(400, 0.023, hit);
   conga(hit) = skin(208, 0.08, hit);
+  // a sine whose pitch falls by 5 % in the first 20 ms
   skin(freq, time, hit) = _ping(freq * high * (1 + 0.05 * exp(0 - _since(hit) / 0.02)), time * long, hit) : struck(hit);
   cowbell(hit) = _buzz(555 * high, hit) + _buzz(800 * high, hit) : _bandpass(800, 3) : *(1.2 * (_fall(0.003, hit > 0, 0.6) + _fall(0.029 * long, hit > 0, 0.4))) : struck(hit);
   tambourine(hit) = 4 * _jingle(35, hit) * _dying(0.22 * long, hit) * (noise(4) : _bandpass(4300, 4) : _bandpass(4300, 4)) : struck(hit);
   shortGuiro(hit) = scraped(125, 0.1, hit);
   longGuiro(hit) = scraped(77, 0.3, hit);
+  // clicks that ring in a band: `freq` of them in a second, for `time`
   scraped(freq, time, hit) = _clicks(freq * high, hit) * (_since(hit) < time * long) : _bandpass(6130, 8) : *(12) : struck(hit);
+  // three square waves whose partials beat together, without their bass
   metalBeat(hit) = _buzz(6170 * high, hit) + _buzz(5620 * high, hit) + _buzz(4080 * high, hit) : _highpass(3000, 0.7) : *(0.6 * _dying(0.05 * long, hit)) : struck(hit);
 };
 
@@ -409,6 +431,7 @@ kit66 = environment {
   play(bd, sd, sn, hh, cy, cr, tb, cb, cg, hb, lb, cl, rs, gu, qu) = bass(bd) + snare(sd) + longSnare(sn) + hat(hh) + cymbal(cy) + longCymbal(cr) + tambourine(tb) + cowbell(cb)
       + conga(cg) + highBongo(hb) + lowBongo(lb) + claves(cl) + rim(rs) + guiro(gu) + quijada(qu) : *(_glide(volume));
 
+  // as in `kit78`
   high = pow(2, tune / 12);
   long = pow(4, decay);
   struck(hit) = *(0.5 * _strength(hit));
@@ -416,6 +439,7 @@ kit66 = environment {
   bass(hit) = _ping(65 * high, 0.1 * long, hit) : *(1.3) : ma.tanh : struck(hit);
   snare(hit) = wires(0, 1.5, 2000, 0.12, hit);
   longSnare(hit) = wires(1, 1, 1500, 0.25, hit);
+  // a noise, and the click of the stick, that lasts for a millisecond
   wires(i, q, cut, time, hit) = 2 * (0.5 + snappy) * _dying(time * long, hit) * (noise(i) : _bandpass(5500, q) : _highpass(cut, 0.7)) + 0.6 * max(0, 1 - _since(hit) / 0.001) : struck(hit);
   hat(hit) = 2.5 * _dying(0.06 * long, hit) * (noise(2) : _bandpass(5600, 4)) : struck(hit);
   cymbal(hit) = 1.4 * (_dying(0.05 * long, hit) + 0.1 * _dying(0.46 * long, hit)) * (noise(3) : _highpass(5600, 2)) : struck(hit);
@@ -429,6 +453,7 @@ kit66 = environment {
   rim(hit) = _ping(860 * high, 0.025 * long, hit) : struck(hit);
   guiro(hit) = ratchet(65, 4100, 3, 1, 0.15 * long, hit);
   quijada(hit) = ratchet(max(0, 25 * (1 - 0.5 * _since(hit) / time)), 2700, 4, _dying(time, hit), time, hit) with { time = 0.4 * long; };
+  // clicks that ring in a band, as in `kit78`; those of the quijada slow down
   ratchet(freq, tone, q, envelope, time, hit) = _clicks(freq * high, hit) * on : _bandpass(tone, q) : *(ba.if(on, 6 * envelope, 1)) : struck(hit) with { on = _since(hit) < time; };
 };
 
@@ -505,6 +530,7 @@ sequencer = environment {
 // The step that plays, and 1 when it begins. The time is counted in samples from the start of the step: `t`
 _clock(tempo, division, length, swing, run, position) = tick ~ (_, _) : _, !, _ with {
   start = run & (run' == 0);
+  // `one`: a step without swing, in samples; `late`: how late the step s is, in steps; `lasts`: from this step to the next one, in samples
   one = 60 * ma.SR / (tempo * division);
   late(s) = swing * (s & 1);
   lasts(s) = one * (1 + late((s + 1) % length) - late(s));
@@ -514,6 +540,7 @@ _clock(tempo, division, length, swing, run, position) = tick ~ (_, _) : _, !, _ 
   there = whole - (place - whole < late(whole));
   since = max(0, place - 1e-6 - there - late(there)) * one;
   tick(s0, t0) = s, t, onset with {
+    // how far the host is from here, in steps, the pattern being a circle; `jump`: too far, or the start; `next`: this step is over
     away = place - (s0 + late(s0) + (t0 + 1) / one);
     jump = start | (run & (position != position') & (abs(away - length * rint(away / length)) > 0.01));
     next = t0 + 1 >= lasts(s0) * (1 - 1e-6);
