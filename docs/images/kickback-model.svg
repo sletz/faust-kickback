@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 836" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">The structure of the instrument of kickback.lib</title>
+  <desc id="desc">The sequencer reads its lanes, or somebody strikes the pads: both give a hit for each instrument of the chosen kit. In the kit 80 a hit becomes a pulse of a millisecond, that strikes resonators and opens amplifiers, through which pass six square oscillators that never stop, or some noise. In the two other kits a hit starts sines, square waves and envelopes.</desc>
+  <style>
+    text { font-size: 13px }
+    .bt { font-size: 16px; font-weight: bold }
+    .t { font-size: 14.5px; font-weight: bold }
+    .rate { font-style: italic }
+    .l { font-size: 12px }
+    .k, .f { font-family: Menlo, Consolas, monospace; font-size: 11.5px }
+    .k { font-weight: bold }
+    .box { stroke-width: 1.2 }
+    .halo { stroke-width: 4; paint-order: stroke }
+    .key { stroke-width: 2.2 }
+    .s { fill: none; stroke-width: 1.8 }
+    .w, .cell, .o { fill: none; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round }
+    .o { stroke-width: 2.8 }
+    .c { fill: none; stroke-width: 1.6; stroke-dasharray: 5 4 }
+    .thin { fill: none; stroke-width: 1 }
+    .steel, .brass, .felt { stroke-width: 1.2 }
+    .ghost { fill: none; stroke-width: 1.4; stroke-dasharray: 5 4 }
+    .page { fill: #ffffff; stroke: #d0d7de }
+    text { fill: #24292f }
+    .quiet, .rate, .l, .f { fill: #57606a }
+    .k { fill: #a35200 }
+    .b1 { fill: #fdf0e2 } .b2 { fill: #e2f3f0 } .b3 { fill: #e6eff9 } .b4 { fill: #f0ebf7 }
+    .box { fill: #ffffff; stroke: #6e7781 }
+    .key { stroke: #24292f }
+    .s, .w, .o { stroke: #24292f }
+    .c, .cell { stroke: #a35200 }
+    .thin { stroke: #57606a }
+    .is { fill: #24292f } .ic { fill: #a35200 }
+    .steel { fill: #9aa5af; stroke: #24292f } .brass { fill: #f08a55; stroke: #24292f }
+    .felt { fill: #c9b8a2; stroke: #24292f } .ghost { stroke: #a35200 } .glow { fill: #ffd998 }
+    .on { fill: #24292f; font-weight: bold } .halo { stroke: #ffffff }
+    @media (prefers-color-scheme: dark) {
+    .page { fill: #0d1117; stroke: #30363d }
+    text { fill: #e6edf3 }
+    .quiet, .rate, .l, .f { fill: #9da7b1 }
+    .k { fill: #ffb238 }
+    .b1 { fill: #33241a } .b2 { fill: #12302c } .b3 { fill: #172536 } .b4 { fill: #271f36 }
+    .box { fill: #161b22; stroke: #6e7681 }
+    .key { stroke: #e6edf3 }
+    .s, .w, .o { stroke: #e6edf3 }
+    .c, .cell { stroke: #ffb238 }
+    .thin { stroke: #9da7b1 }
+    .is { fill: #e6edf3 } .ic { fill: #ffb238 }
+    .steel { fill: #8c96a0; stroke: #e6edf3 } .brass { fill: #ff7a3d; stroke: #e6edf3 }
+    .felt { fill: #8a7965; stroke: #e6edf3 } .ghost { stroke: #ffb238 } .glow { fill: #6b4a10 }
+    .on { fill: #24292f; font-weight: bold } .halo { stroke: #0d1117 }
+    }
+  </style>
+  <defs>
+    <marker id="s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="is"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ic"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="999" height="835" rx="12" class="page"/>
+  <rect x="10" y="10" width="980" height="150" rx="10" class="b1"/>
+  <rect x="10" y="200" width="980" height="380" rx="10" class="b2"/>
+  <rect x="10" y="596" width="980" height="176" rx="10" class="b3"/>
+  <text x="34" y="34" class="bt" text-anchor="start">Who strikes</text>
+  <text x="974" y="34" class="rate" text-anchor="end">sequencer.play</text>
+  <rect x="34" y="46" width="200" height="98" rx="7" class="box"/>
+  <text x="134.0" y="74.5" class="t" text-anchor="middle">Clock</text>
+  <text x="134.0" y="92.5" class="d" text-anchor="middle">counts the time of a step,</text>
+  <text x="134.0" y="109.5" class="d" text-anchor="middle">or follows a host</text>
+  <text x="134.0" y="126.5" class="k" text-anchor="middle">tempo, division, swing</text>
+  <rect x="282" y="46" width="220" height="98" rx="7" class="box key"/>
+  <text x="392.0" y="74.5" class="t" text-anchor="middle">Lanes</text>
+  <text x="392.0" y="92.5" class="d" text-anchor="middle">as many as instruments,</text>
+  <text x="392.0" y="109.5" class="d" text-anchor="middle">up to 32 steps</text>
+  <text x="392.0" y="126.5" class="k" text-anchor="middle">level(lane, s), length</text>
+  <rect x="778" y="46" width="196" height="98" rx="7" class="box"/>
+  <text x="876.0" y="91.5" class="t" text-anchor="middle">Pads</text>
+  <text x="876.0" y="109.5" class="d" text-anchor="middle">MIDI notes, or a mouse</text>
+  <path d="M234 95 L282 95" class="c" marker-end="url(#c)"/>
+  <path d="M502 95 L560 95 L560 186 L506 186 L506 200" class="c" marker-end="url(#c)"/>
+  <path d="M778 95 L720 95 L720 186 L584 186 L584 200" class="c" marker-end="url(#c)"/>
+  <text x="640" y="100" class="d" text-anchor="middle">a hit for each</text>
+  <text x="640" y="117" class="d" text-anchor="middle">instrument</text>
+  <text x="34" y="224" class="bt" text-anchor="start">Kit 80: circuits</text>
+  <text x="974" y="224" class="rate" text-anchor="end">kit80.play</text>
+  <rect x="34" y="246" width="190" height="76" rx="7" class="box"/>
+  <text x="129.0" y="272.0" class="t" text-anchor="middle">Pulse</text>
+  <text x="129.0" y="290.0" class="d" text-anchor="middle">of a millisecond</text>
+  <text x="129.0" y="307.0" class="f" text-anchor="middle">_pulse, _edges</text>
+  <rect x="300" y="246" width="300" height="76" rx="7" class="box key"/>
+  <text x="450.0" y="272.0" class="t" text-anchor="middle">Resonators</text>
+  <text x="450.0" y="290.0" class="d" text-anchor="middle">bass, snare, toms, congas, rim, claves</text>
+  <text x="450.0" y="307.0" class="k" text-anchor="middle">bassTone, bassDecay, tomTuning</text>
+  <path d="M224 284 L300 284" class="c" marker-end="url(#c)"/>
+  <rect x="34" y="362" width="190" height="76" rx="7" class="box key"/>
+  <text x="129.0" y="388.0" class="t" text-anchor="middle">Six square waves</text>
+  <text x="129.0" y="406.0" class="d" text-anchor="middle">that never stop</text>
+  <text x="129.0" y="423.0" class="f" text-anchor="middle">_metals</text>
+  <rect x="300" y="362" width="130" height="76" rx="7" class="box"/>
+  <text x="365.0" y="396.5" class="t" text-anchor="middle">Band passes</text>
+  <text x="365.0" y="414.5" class="d" text-anchor="middle">1 to 12 kHz</text>
+  <rect x="476" y="362" width="124" height="76" rx="7" class="box"/>
+  <text x="538.0" y="388.0" class="t" text-anchor="middle">Amplifiers</text>
+  <text x="538.0" y="406.0" class="d" text-anchor="middle">that saturate</text>
+  <text x="538.0" y="423.0" class="f" text-anchor="middle">_swing</text>
+  <path d="M224 400 L300 400" class="s" marker-end="url(#s)"/>
+  <path d="M430 400 L476 400" class="s" marker-end="url(#s)"/>
+  <text x="614" y="392" class="d" text-anchor="start">cowbell, cymbal,</text>
+  <text x="614" y="409" class="d" text-anchor="start">hats</text>
+  <rect x="34" y="478" width="190" height="76" rx="7" class="box key"/>
+  <text x="129.0" y="504.0" class="t" text-anchor="middle">Noises</text>
+  <text x="129.0" y="522.0" class="d" text-anchor="middle">one for each instrument</text>
+  <text x="129.0" y="539.0" class="k" text-anchor="middle">noise(i)</text>
+  <rect x="300" y="478" width="130" height="76" rx="7" class="box"/>
+  <text x="365.0" y="512.5" class="t" text-anchor="middle">Filters</text>
+  <text x="365.0" y="530.5" class="d" text-anchor="middle">by instrument</text>
+  <rect x="476" y="478" width="124" height="76" rx="7" class="box"/>
+  <text x="538.0" y="504.0" class="t" text-anchor="middle">Amplifiers</text>
+  <text x="538.0" y="522.0" class="d" text-anchor="middle">opened by</text>
+  <text x="538.0" y="539.0" class="d" text-anchor="middle">an envelope</text>
+  <path d="M224 516 L300 516" class="s" marker-end="url(#s)"/>
+  <path d="M430 516 L476 516" class="s" marker-end="url(#s)"/>
+  <text x="614" y="500" class="d" text-anchor="start">clap, maracas,</text>
+  <text x="614" y="517" class="d" text-anchor="start">wires of the snare,</text>
+  <text x="614" y="534" class="d" text-anchor="start">skins of the toms</text>
+  <path d="M262 284 L262 342 L538 342 L538 362" class="c" marker-end="url(#c)"/>
+  <circle cx="262" cy="284" r="3.2" class="ic"/>
+  <path d="M262 342 L262 458 L538 458 L538 478" class="c" marker-end="url(#c)"/>
+  <circle cx="262" cy="342" r="3.2" class="ic"/>
+  <rect x="778" y="246" width="196" height="76" rx="7" class="box"/>
+  <text x="876.0" y="272.0" class="t" text-anchor="middle">Levels</text>
+  <text x="876.0" y="290.0" class="d" text-anchor="middle">one for each group</text>
+  <text x="876.0" y="307.0" class="k" text-anchor="middle">bassLevel, snareLevel...</text>
+  <path d="M600 284 L778 284" class="s" marker-end="url(#s)"/>
+  <path d="M726 400 L752 400 L752 300 L778 300" class="s" marker-end="url(#s)"/>
+  <path d="M744 516 L764 516 L764 312 L778 312" class="s" marker-end="url(#s)"/>
+  <rect x="778" y="362" width="196" height="76" rx="7" class="box"/>
+  <text x="876.0" y="388.0" class="t" text-anchor="middle">High pass</text>
+  <text x="876.0" y="406.0" class="d" text-anchor="middle">8 Hz: the capacitor</text>
+  <text x="876.0" y="423.0" class="d" text-anchor="middle">of the output</text>
+  <rect x="778" y="478" width="196" height="76" rx="7" class="box"/>
+  <text x="876.0" y="512.5" class="t" text-anchor="middle">Volume</text>
+  <text x="876.0" y="530.5" class="k" text-anchor="middle">volume</text>
+  <path d="M876 322 L876 362" class="s" marker-end="url(#s)"/>
+  <path d="M876 438 L876 478" class="s" marker-end="url(#s)"/>
+  <text x="34" y="620" class="bt" text-anchor="start">Kits 78 and 66: recipes</text>
+  <text x="974" y="620" class="rate" text-anchor="end">kit78.play, kit66.play</text>
+  <rect x="34" y="638" width="190" height="98" rx="7" class="box key"/>
+  <text x="129.0" y="666.5" class="t" text-anchor="middle">Sines and squares</text>
+  <text x="129.0" y="684.5" class="d" text-anchor="middle">that start with the hit</text>
+  <text x="129.0" y="701.5" class="k" text-anchor="middle">tune</text>
+  <text x="129.0" y="718.5" class="f" text-anchor="middle">_ping, _buzz</text>
+  <rect x="272" y="638" width="190" height="98" rx="7" class="box key"/>
+  <text x="367.0" y="666.5" class="t" text-anchor="middle">Noises, clicks</text>
+  <text x="367.0" y="684.5" class="d" text-anchor="middle">of a ratchet</text>
+  <text x="367.0" y="701.5" class="k" text-anchor="middle">noise(i)</text>
+  <text x="367.0" y="718.5" class="f" text-anchor="middle">_clicks</text>
+  <rect x="510" y="638" width="214" height="98" rx="7" class="box"/>
+  <text x="617.0" y="666.5" class="t" text-anchor="middle">Envelopes, filters</text>
+  <text x="617.0" y="684.5" class="d" text-anchor="middle">by instrument</text>
+  <text x="617.0" y="701.5" class="k" text-anchor="middle">decay, snappy</text>
+  <text x="617.0" y="718.5" class="f" text-anchor="middle">_dying</text>
+  <rect x="778" y="638" width="196" height="98" rx="7" class="box"/>
+  <text x="876.0" y="683.5" class="t" text-anchor="middle">Volume</text>
+  <text x="876.0" y="701.5" class="k" text-anchor="middle">volume</text>
+  <path d="M224 687 L246 687 L246 622 L617 622 L617 638" class="s" marker-end="url(#s)"/>
+  <path d="M462 687 L510 687" class="s" marker-end="url(#s)"/>
+  <path d="M724 687 L778 687" class="s" marker-end="url(#s)"/>
+  <text x="34" y="758" class="d" text-anchor="start">The chosen kit receives the hits; the sounds of the two others end by themselves.</text>
+  <text x="34" y="808" class="k" text-anchor="start">bassTone</text>
+  <text x="99" y="808" class="d" text-anchor="start">field of a kit or of sequencer</text>
+  <text x="317" y="808" class="f" text-anchor="start">_pulse</text>
+  <text x="368" y="808" class="d" text-anchor="start">function of the library</text>
+  <path d="M541 804 L577 804" class="s" marker-end="url(#s)"/>
+  <text x="585" y="808" class="d" text-anchor="start">sound</text>
+  <path d="M643 804 L679 804" class="c" marker-end="url(#c)"/>
+  <text x="687" y="808" class="d" text-anchor="start">what moves it</text>
+</svg>

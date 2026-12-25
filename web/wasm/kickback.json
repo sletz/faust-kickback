@@ -1,0 +1,1956 @@
+{
+	"name": "Kick Back",
+	"filename": "kickback.dsp",
+	"version": "0.10.0",
+	"compile_options": "-lang wasm -double",
+	"library_list": ["dsp/kickback.lib","/usr/local/share/faust/basics.lib","/usr/local/share/faust/maths.lib","/usr/local/share/faust/platform.lib","/usr/local/share/faust/signals.lib","/usr/local/share/faust/filters.lib","/usr/local/share/faust/routes.lib","/usr/local/share/faust/noises.lib","/usr/local/share/faust/oscillators.lib"],
+	"include_pathnames": ["dsp","/usr/local/share/faust","/usr/share/faust"],
+	"size": 9160,
+	"inputs": 0,
+	"outputs": 2,
+	"sr_index": 0,
+	"meta": [ 
+		{ "author": "Grame, after Mz808 by Simon Moscrop, KoniSynth by k0n1m4k1 and their JSFX port by chmaha" },
+		{ "basics.lib/name": "Faust Basic Element Library" },
+		{ "basics.lib/parallelMax:author": "Bart Brouns" },
+		{ "basics.lib/parallelMax:copyright": "Copyright (c) 2020 Bart Brouns <bart@magnetophon.nl>" },
+		{ "basics.lib/parallelMax:licence": "GPL-3.0-only" },
+		{ "basics.lib/parallelOp:author": "Bart Brouns" },
+		{ "basics.lib/parallelOp:copyright": "Copyright (c) 2020 Bart Brouns <bart@magnetophon.nl>" },
+		{ "basics.lib/parallelOp:licence": "GPL-3.0-only" },
+		{ "basics.lib/sAndH:author": "Romain Michon" },
+		{ "basics.lib/version": "1.23.10" },
+		{ "compile_options": "-lang wasm -double" },
+		{ "filename": "kickback.dsp" },
+		{ "filters.lib/name": "Faust Filters Library" },
+		{ "filters.lib/pole:author": "Julius O. Smith III" },
+		{ "filters.lib/pole:copyright": "Copyright (C) 2003-2019 by Julius O. Smith III <jos@ccrma.stanford.edu>" },
+		{ "filters.lib/pole:license": "LicenseRef-STK-4.3" },
+		{ "filters.lib/svf:author": "Oleg Nesterov" },
+		{ "filters.lib/svf:copyright": "Copyright (C) 2020 Oleg Nesterov <oleg@redhat.com>" },
+		{ "filters.lib/svf:license": "LicenseRef-STK-4.3" },
+		{ "filters.lib/version": "1.13.7" },
+		{ "kickback.lib/author": "Grame, after Mz808 by Simon Moscrop, KoniSynth by k0n1m4k1 and their JSFX port by chmaha" },
+		{ "kickback.lib/copyright": "Copyright (C) 2026 Simon Moscrop (Mz808), k0n1m4k1 (KoniSynth), chmaha (JSFX port), Grame (Faust port)" },
+		{ "kickback.lib/kit66:license": "AGPL-3.0-only" },
+		{ "kickback.lib/kit78:license": "AGPL-3.0-only" },
+		{ "kickback.lib/kit80:license": "AGPL-3.0-only" },
+		{ "kickback.lib/license": "AGPL-3.0-only" },
+		{ "kickback.lib/name": "Drum machine library" },
+		{ "kickback.lib/sequencer:license": "AGPL-3.0-only" },
+		{ "kickback.lib/version": "0.5.0" },
+		{ "license": "AGPL-3.0-only" },
+		{ "maths.lib/author": "GRAME" },
+		{ "maths.lib/copyright": "GRAME" },
+		{ "maths.lib/license": "LicenseRef-LGPL-2.1-or-later-with-Faust-exception" },
+		{ "maths.lib/name": "Faust Math Library" },
+		{ "maths.lib/version": "2.9.6" },
+		{ "name": "Kick Back" },
+		{ "noises.lib/name": "Faust Noise Generator Library" },
+		{ "noises.lib/version": "1.9.3" },
+		{ "oscillators.lib/name": "Faust Oscillator Library" },
+		{ "oscillators.lib/polyblep:author": "Jacek Wieczorek" },
+		{ "oscillators.lib/version": "1.9.6" },
+		{ "platform.lib/name": "Generic Platform Library" },
+		{ "platform.lib/version": "1.3.2" },
+		{ "routes.lib/name": "Faust Signal Routing Library" },
+		{ "routes.lib/version": "1.4.1" },
+		{ "signals.lib/name": "Faust Routing Library" },
+		{ "signals.lib/version": "1.8.3" },
+		{ "version": "0.5.0" }
+	],
+	"ui": [ 
+		{
+			"type": "vgroup",
+			"label": "Kick Back",
+			"items": [ 
+				{
+					"type": "hgroup",
+					"label": "Rhythm",
+					"meta": [
+						{ "0": "" }
+					],
+					"items": [ 
+						{
+							"type": "nentry",
+							"label": "Kit",
+							"varname": "fEntry0",
+							"shortname": "Kit",
+							"address": "/Kick_Back/Rhythm/Kit",
+							"index": 640,
+							"meta": [
+								{ "0": "" },
+								{ "style": "menu{'80':0;'78':1;'66':2}" }
+							],
+							"init": 0,
+							"min": 0,
+							"max": 2,
+							"step": 1
+						},
+						{
+							"type": "hslider",
+							"label": "Accent",
+							"varname": "fHslider68",
+							"shortname": "Accent",
+							"address": "/Kick_Back/Rhythm/Accent",
+							"index": 792,
+							"meta": [
+								{ "1": "" },
+								{ "midi": "ctrl 14" }
+							],
+							"init": 5,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "checkbox",
+							"label": "Run",
+							"varname": "fCheckbox2",
+							"shortname": "Run",
+							"address": "/Kick_Back/Rhythm/Run",
+							"index": 632,
+							"meta": [
+								{ "2": "" }
+							]
+						},
+						{
+							"type": "hslider",
+							"label": "Tempo",
+							"varname": "fHslider7",
+							"shortname": "Tempo",
+							"address": "/Kick_Back/Rhythm/Tempo",
+							"index": 760,
+							"meta": [
+								{ "3": "" },
+								{ "unit": "bpm" }
+							],
+							"init": 120,
+							"min": 20,
+							"max": 300,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Swing",
+							"varname": "fHslider6",
+							"shortname": "Swing",
+							"address": "/Kick_Back/Rhythm/Swing",
+							"index": 1176,
+							"meta": [
+								{ "4": "" },
+								{ "unit": "%" }
+							],
+							"init": 0,
+							"min": 0,
+							"max": 50,
+							"step": 0.1
+						},
+						{
+							"type": "nentry",
+							"label": "Length",
+							"varname": "fEntry5",
+							"shortname": "Length",
+							"address": "/Kick_Back/Rhythm/Length",
+							"index": 768,
+							"meta": [
+								{ "5": "" }
+							],
+							"init": 16,
+							"min": 1,
+							"max": 32,
+							"step": 1
+						},
+						{
+							"type": "nentry",
+							"label": "Division",
+							"varname": "fEntry4",
+							"shortname": "Division",
+							"address": "/Kick_Back/Rhythm/Division",
+							"index": 784,
+							"meta": [
+								{ "6": "" }
+							],
+							"init": 4,
+							"min": 3,
+							"max": 4,
+							"step": 1
+						},
+						{
+							"type": "nentry",
+							"label": "Position",
+							"varname": "fEntry3",
+							"shortname": "Position",
+							"address": "/Kick_Back/Rhythm/Position",
+							"index": 1168,
+							"meta": [
+								{ "7": "" },
+								{ "hidden": "1" }
+							],
+							"init": 0,
+							"min": 0,
+							"max": 100000000,
+							"step": 0.0001
+						},
+						{
+							"type": "hbargraph",
+							"label": "Step",
+							"varname": "fHbargraph111",
+							"shortname": "Step",
+							"address": "/Kick_Back/Rhythm/Step",
+							"index": 4304,
+							"meta": [
+								{ "8": "" },
+								{ "hidden": "1" }
+							],
+							"min": 0,
+							"max": 31
+						}
+					]
+				},
+				{
+					"type": "hgroup",
+					"label": "Kit 80",
+					"meta": [
+						{ "1": "" }
+					],
+					"items": [ 
+						{
+							"type": "hslider",
+							"label": "Bass Level",
+							"varname": "fHslider86",
+							"shortname": "Bass_Level",
+							"address": "/Kick_Back/Kit_80/Bass_Level",
+							"index": 2184,
+							"meta": [
+								{ "00": "" },
+								{ "midi": "ctrl 15" }
+							],
+							"init": 8,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Bass Tone",
+							"varname": "fHslider85",
+							"shortname": "Bass_Tone",
+							"address": "/Kick_Back/Kit_80/Bass_Tone",
+							"index": 2224,
+							"meta": [
+								{ "01": "" },
+								{ "midi": "ctrl 16" }
+							],
+							"init": 5,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Bass Decay",
+							"varname": "fHslider84",
+							"shortname": "Bass_Decay",
+							"address": "/Kick_Back/Kit_80/Bass_Decay",
+							"index": 808,
+							"meta": [
+								{ "02": "" },
+								{ "midi": "ctrl 17" }
+							],
+							"init": 5,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Snare Level",
+							"varname": "fHslider89",
+							"shortname": "Snare_Level",
+							"address": "/Kick_Back/Kit_80/Snare_Level",
+							"index": 2232,
+							"meta": [
+								{ "03": "" },
+								{ "midi": "ctrl 18" }
+							],
+							"init": 7,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Snare Tone",
+							"varname": "fHslider87",
+							"shortname": "Snare_Tone",
+							"address": "/Kick_Back/Kit_80/Snare_Tone",
+							"index": 816,
+							"meta": [
+								{ "04": "" },
+								{ "midi": "ctrl 19" }
+							],
+							"init": 5,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Snare Snappy",
+							"varname": "fHslider88",
+							"shortname": "Snare_Snappy",
+							"address": "/Kick_Back/Kit_80/Snare_Snappy",
+							"index": 824,
+							"meta": [
+								{ "05": "" },
+								{ "midi": "ctrl 20" }
+							],
+							"init": 5,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Low Tom Level",
+							"varname": "fHslider91",
+							"shortname": "Low_Tom_Level",
+							"address": "/Kick_Back/Kit_80/Low_Tom_Level",
+							"index": 2304,
+							"meta": [
+								{ "06": "" },
+								{ "midi": "ctrl 21" }
+							],
+							"init": 7,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Low Tom Tuning",
+							"varname": "fHslider90",
+							"shortname": "Low_Tom_Tuning",
+							"address": "/Kick_Back/Kit_80/Low_Tom_Tuning",
+							"index": 832,
+							"meta": [
+								{ "07": "" },
+								{ "midi": "ctrl 22" }
+							],
+							"init": 5,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Mid Tom Level",
+							"varname": "fHslider93",
+							"shortname": "Mid_Tom_Level",
+							"address": "/Kick_Back/Kit_80/Mid_Tom_Level",
+							"index": 2328,
+							"meta": [
+								{ "08": "" },
+								{ "midi": "ctrl 23" }
+							],
+							"init": 7,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Mid Tom Tuning",
+							"varname": "fHslider92",
+							"shortname": "Mid_Tom_Tuning",
+							"address": "/Kick_Back/Kit_80/Mid_Tom_Tuning",
+							"index": 848,
+							"meta": [
+								{ "09": "" },
+								{ "midi": "ctrl 24" }
+							],
+							"init": 5,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "High Tom Level",
+							"varname": "fHslider95",
+							"shortname": "High_Tom_Level",
+							"address": "/Kick_Back/Kit_80/High_Tom_Level",
+							"index": 2336,
+							"meta": [
+								{ "10": "" },
+								{ "midi": "ctrl 25" }
+							],
+							"init": 7,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "High Tom Tuning",
+							"varname": "fHslider94",
+							"shortname": "High_Tom_Tuning",
+							"address": "/Kick_Back/Kit_80/High_Tom_Tuning",
+							"index": 856,
+							"meta": [
+								{ "11": "" },
+								{ "midi": "ctrl 26" }
+							],
+							"init": 5,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Rim Level",
+							"varname": "fHslider96",
+							"shortname": "Rim_Level",
+							"address": "/Kick_Back/Kit_80/Rim_Level",
+							"index": 2344,
+							"meta": [
+								{ "12": "" },
+								{ "midi": "ctrl 27" }
+							],
+							"init": 6,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Clap Level",
+							"varname": "fHslider97",
+							"shortname": "Clap_Level",
+							"address": "/Kick_Back/Kit_80/Clap_Level",
+							"index": 2400,
+							"meta": [
+								{ "13": "" },
+								{ "midi": "ctrl 28" }
+							],
+							"init": 7,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Cowbell Level",
+							"varname": "fHslider98",
+							"shortname": "Cowbell_Level",
+							"address": "/Kick_Back/Kit_80/Cowbell_Level",
+							"index": 2480,
+							"meta": [
+								{ "14": "" },
+								{ "midi": "ctrl 29" }
+							],
+							"init": 6,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Cymbal Level",
+							"varname": "fHslider101",
+							"shortname": "Cymbal_Level",
+							"address": "/Kick_Back/Kit_80/Cymbal_Level",
+							"index": 2520,
+							"meta": [
+								{ "15": "" },
+								{ "midi": "ctrl 30" }
+							],
+							"init": 6,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Cymbal Tone",
+							"varname": "fHslider100",
+							"shortname": "Cymbal_Tone",
+							"address": "/Kick_Back/Kit_80/Cymbal_Tone",
+							"index": 912,
+							"meta": [
+								{ "16": "" },
+								{ "midi": "ctrl 31" }
+							],
+							"init": 5,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Cymbal Decay",
+							"varname": "fHslider99",
+							"shortname": "Cymbal_Decay",
+							"address": "/Kick_Back/Kit_80/Cymbal_Decay",
+							"index": 2536,
+							"meta": [
+								{ "17": "" },
+								{ "midi": "ctrl 102" }
+							],
+							"init": 5,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Open Hat Level",
+							"varname": "fHslider104",
+							"shortname": "Open_Hat_Level",
+							"address": "/Kick_Back/Kit_80/Open_Hat_Level",
+							"index": 936,
+							"meta": [
+								{ "18": "" },
+								{ "midi": "ctrl 103" }
+							],
+							"init": 6,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Open Hat Decay",
+							"varname": "fHslider102",
+							"shortname": "Open_Hat_Decay",
+							"address": "/Kick_Back/Kit_80/Open_Hat_Decay",
+							"index": 920,
+							"meta": [
+								{ "19": "" },
+								{ "midi": "ctrl 104" }
+							],
+							"init": 4,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Closed Hat Level",
+							"varname": "fHslider103",
+							"shortname": "Closed_Hat_Level",
+							"address": "/Kick_Back/Kit_80/Closed_Hat_Level",
+							"index": 928,
+							"meta": [
+								{ "20": "" },
+								{ "midi": "ctrl 105" }
+							],
+							"init": 6,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Volume",
+							"varname": "fHslider105",
+							"shortname": "Volume",
+							"address": "/Kick_Back/Kit_80/Volume",
+							"index": 2168,
+							"meta": [
+								{ "21": "" },
+								{ "midi": "ctrl 7" }
+							],
+							"init": 7,
+							"min": 0,
+							"max": 10,
+							"step": 0.1
+						}
+					]
+				},
+				{
+					"type": "hgroup",
+					"label": "Kits 78 and 66",
+					"meta": [
+						{ "2": "" }
+					],
+					"items": [ 
+						{
+							"type": "hslider",
+							"label": "Tune",
+							"varname": "fHslider106",
+							"shortname": "Tune",
+							"address": "/Kick_Back/Kits_78_and_66/Tune",
+							"index": 960,
+							"meta": [
+								{ "0": "" },
+								{ "unit": "st" }
+							],
+							"init": 0,
+							"min": -12,
+							"max": 12,
+							"step": 0.1
+						},
+						{
+							"type": "hslider",
+							"label": "Decay",
+							"varname": "fHslider107",
+							"shortname": "Decay",
+							"address": "/Kick_Back/Kits_78_and_66/Decay",
+							"index": 744,
+							"meta": [
+								{ "1": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.01
+						},
+						{
+							"type": "hslider",
+							"label": "Tone",
+							"varname": "fHslider108",
+							"shortname": "Tone",
+							"address": "/Kick_Back/Kits_78_and_66/Tone",
+							"index": 944,
+							"meta": [
+								{ "2": "" },
+								{ "unit": "%" }
+							],
+							"init": 50,
+							"min": 0,
+							"max": 100,
+							"step": 1
+						},
+						{
+							"type": "hslider",
+							"label": "Snappy",
+							"varname": "fHslider109",
+							"shortname": "Snappy",
+							"address": "/Kick_Back/Kits_78_and_66/Snappy",
+							"index": 1072,
+							"meta": [
+								{ "3": "" },
+								{ "unit": "%" }
+							],
+							"init": 50,
+							"min": 0,
+							"max": 100,
+							"step": 1
+						},
+						{
+							"type": "hslider",
+							"label": "Gain",
+							"varname": "fHslider110",
+							"shortname": "Gain",
+							"address": "/Kick_Back/Kits_78_and_66/Gain",
+							"index": 1056,
+							"meta": [
+								{ "4": "" },
+								{ "unit": "%" }
+							],
+							"init": 50,
+							"min": 0,
+							"max": 100,
+							"step": 0.1
+						}
+					]
+				},
+				{
+					"type": "hgroup",
+					"label": "Pads",
+					"meta": [
+						{ "3": "" }
+					],
+					"items": [ 
+						{
+							"type": "nentry",
+							"label": "Pad 1",
+							"varname": "fEntry1",
+							"shortname": "Pad_1",
+							"address": "/Kick_Back/Pads/Pad_1",
+							"index": 8,
+							"meta": [
+								{ "0": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						},
+						{
+							"type": "nentry",
+							"label": "Pad 2",
+							"varname": "fEntry69",
+							"shortname": "Pad_2",
+							"address": "/Kick_Back/Pads/Pad_2",
+							"index": 496,
+							"meta": [
+								{ "1": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						},
+						{
+							"type": "nentry",
+							"label": "Pad 3",
+							"varname": "fEntry70",
+							"shortname": "Pad_3",
+							"address": "/Kick_Back/Pads/Pad_3",
+							"index": 504,
+							"meta": [
+								{ "2": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						},
+						{
+							"type": "nentry",
+							"label": "Pad 4",
+							"varname": "fEntry71",
+							"shortname": "Pad_4",
+							"address": "/Kick_Back/Pads/Pad_4",
+							"index": 512,
+							"meta": [
+								{ "3": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						},
+						{
+							"type": "nentry",
+							"label": "Pad 5",
+							"varname": "fEntry72",
+							"shortname": "Pad_5",
+							"address": "/Kick_Back/Pads/Pad_5",
+							"index": 520,
+							"meta": [
+								{ "4": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						},
+						{
+							"type": "nentry",
+							"label": "Pad 6",
+							"varname": "fEntry73",
+							"shortname": "Pad_6",
+							"address": "/Kick_Back/Pads/Pad_6",
+							"index": 528,
+							"meta": [
+								{ "5": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						},
+						{
+							"type": "nentry",
+							"label": "Pad 7",
+							"varname": "fEntry74",
+							"shortname": "Pad_7",
+							"address": "/Kick_Back/Pads/Pad_7",
+							"index": 536,
+							"meta": [
+								{ "6": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						},
+						{
+							"type": "nentry",
+							"label": "Pad 8",
+							"varname": "fEntry75",
+							"shortname": "Pad_8",
+							"address": "/Kick_Back/Pads/Pad_8",
+							"index": 544,
+							"meta": [
+								{ "7": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						},
+						{
+							"type": "nentry",
+							"label": "Pad 9",
+							"varname": "fEntry76",
+							"shortname": "Pad_9",
+							"address": "/Kick_Back/Pads/Pad_9",
+							"index": 552,
+							"meta": [
+								{ "8": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						},
+						{
+							"type": "nentry",
+							"label": "Pad 10",
+							"varname": "fEntry77",
+							"shortname": "Pad_10",
+							"address": "/Kick_Back/Pads/Pad_10",
+							"index": 560,
+							"meta": [
+								{ "9": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						},
+						{
+							"type": "nentry",
+							"label": "Pad 11",
+							"varname": "fEntry78",
+							"shortname": "Pad_11",
+							"address": "/Kick_Back/Pads/Pad_11",
+							"index": 568,
+							"meta": [
+								{ "10": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						},
+						{
+							"type": "nentry",
+							"label": "Pad 12",
+							"varname": "fEntry79",
+							"shortname": "Pad_12",
+							"address": "/Kick_Back/Pads/Pad_12",
+							"index": 576,
+							"meta": [
+								{ "11": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						},
+						{
+							"type": "nentry",
+							"label": "Pad 13",
+							"varname": "fEntry80",
+							"shortname": "Pad_13",
+							"address": "/Kick_Back/Pads/Pad_13",
+							"index": 584,
+							"meta": [
+								{ "12": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						},
+						{
+							"type": "nentry",
+							"label": "Pad 14",
+							"varname": "fEntry81",
+							"shortname": "Pad_14",
+							"address": "/Kick_Back/Pads/Pad_14",
+							"index": 592,
+							"meta": [
+								{ "13": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						},
+						{
+							"type": "nentry",
+							"label": "Pad 15",
+							"varname": "fEntry82",
+							"shortname": "Pad_15",
+							"address": "/Kick_Back/Pads/Pad_15",
+							"index": 608,
+							"meta": [
+								{ "14": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						},
+						{
+							"type": "nentry",
+							"label": "Pad 16",
+							"varname": "fEntry83",
+							"shortname": "Pad_16",
+							"address": "/Kick_Back/Pads/Pad_16",
+							"index": 600,
+							"meta": [
+								{ "15": "" }
+							],
+							"init": 0,
+							"min": -1,
+							"max": 1,
+							"step": 0.001
+						}
+					]
+				},
+				{
+					"type": "vgroup",
+					"label": "Steps",
+					"meta": [
+						{ "4": "" }
+					],
+					"items": [ 
+						{
+							"type": "hgroup",
+							"label": "Lane 1",
+							"meta": [
+								{ "0": "" }
+							],
+							"items": [ 
+								{
+									"type": "nentry",
+									"label": "Lane 1 Part 1",
+									"varname": "fEntry8",
+									"shortname": "Lane_1_Part_1",
+									"address": "/Kick_Back/Steps/Lane_1/Lane_1_Part_1",
+									"index": 16,
+									"meta": [
+										{ "0": "" }
+									],
+									"init": 2,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 1 Part 2",
+									"varname": "fEntry9",
+									"shortname": "Lane_1_Part_2",
+									"address": "/Kick_Back/Steps/Lane_1/Lane_1_Part_2",
+									"index": 24,
+									"meta": [
+										{ "1": "" }
+									],
+									"init": 34,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 1 Part 3",
+									"varname": "fEntry10",
+									"shortname": "Lane_1_Part_3",
+									"address": "/Kick_Back/Steps/Lane_1/Lane_1_Part_3",
+									"index": 32,
+									"meta": [
+										{ "2": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 1 Part 4",
+									"varname": "fEntry11",
+									"shortname": "Lane_1_Part_4",
+									"address": "/Kick_Back/Steps/Lane_1/Lane_1_Part_4",
+									"index": 40,
+									"meta": [
+										{ "3": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								}
+							]
+						},
+						{
+							"type": "hgroup",
+							"label": "Lane 2",
+							"meta": [
+								{ "1": "" }
+							],
+							"items": [ 
+								{
+									"type": "nentry",
+									"label": "Lane 2 Part 1",
+									"varname": "fEntry12",
+									"shortname": "Lane_2_Part_1",
+									"address": "/Kick_Back/Steps/Lane_2/Lane_2_Part_1",
+									"index": 48,
+									"meta": [
+										{ "0": "" }
+									],
+									"init": 768,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 2 Part 2",
+									"varname": "fEntry13",
+									"shortname": "Lane_2_Part_2",
+									"address": "/Kick_Back/Steps/Lane_2/Lane_2_Part_2",
+									"index": 56,
+									"meta": [
+										{ "1": "" }
+									],
+									"init": 768,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 2 Part 3",
+									"varname": "fEntry14",
+									"shortname": "Lane_2_Part_3",
+									"address": "/Kick_Back/Steps/Lane_2/Lane_2_Part_3",
+									"index": 64,
+									"meta": [
+										{ "2": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 2 Part 4",
+									"varname": "fEntry15",
+									"shortname": "Lane_2_Part_4",
+									"address": "/Kick_Back/Steps/Lane_2/Lane_2_Part_4",
+									"index": 72,
+									"meta": [
+										{ "3": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								}
+							]
+						},
+						{
+							"type": "hgroup",
+							"label": "Lane 3",
+							"meta": [
+								{ "2": "" }
+							],
+							"items": [ 
+								{
+									"type": "nentry",
+									"label": "Lane 3 Part 1",
+									"varname": "fEntry16",
+									"shortname": "Lane_3_Part_1",
+									"address": "/Kick_Back/Steps/Lane_3/Lane_3_Part_1",
+									"index": 80,
+									"meta": [
+										{ "0": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 3 Part 2",
+									"varname": "fEntry17",
+									"shortname": "Lane_3_Part_2",
+									"address": "/Kick_Back/Steps/Lane_3/Lane_3_Part_2",
+									"index": 88,
+									"meta": [
+										{ "1": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 3 Part 3",
+									"varname": "fEntry18",
+									"shortname": "Lane_3_Part_3",
+									"address": "/Kick_Back/Steps/Lane_3/Lane_3_Part_3",
+									"index": 96,
+									"meta": [
+										{ "2": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 3 Part 4",
+									"varname": "fEntry19",
+									"shortname": "Lane_3_Part_4",
+									"address": "/Kick_Back/Steps/Lane_3/Lane_3_Part_4",
+									"index": 104,
+									"meta": [
+										{ "3": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								}
+							]
+						},
+						{
+							"type": "hgroup",
+							"label": "Lane 4",
+							"meta": [
+								{ "3": "" }
+							],
+							"items": [ 
+								{
+									"type": "nentry",
+									"label": "Lane 4 Part 1",
+									"varname": "fEntry20",
+									"shortname": "Lane_4_Part_1",
+									"address": "/Kick_Back/Steps/Lane_4/Lane_4_Part_1",
+									"index": 112,
+									"meta": [
+										{ "0": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 4 Part 2",
+									"varname": "fEntry21",
+									"shortname": "Lane_4_Part_2",
+									"address": "/Kick_Back/Steps/Lane_4/Lane_4_Part_2",
+									"index": 120,
+									"meta": [
+										{ "1": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 4 Part 3",
+									"varname": "fEntry22",
+									"shortname": "Lane_4_Part_3",
+									"address": "/Kick_Back/Steps/Lane_4/Lane_4_Part_3",
+									"index": 128,
+									"meta": [
+										{ "2": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 4 Part 4",
+									"varname": "fEntry23",
+									"shortname": "Lane_4_Part_4",
+									"address": "/Kick_Back/Steps/Lane_4/Lane_4_Part_4",
+									"index": 136,
+									"meta": [
+										{ "3": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								}
+							]
+						},
+						{
+							"type": "hgroup",
+							"label": "Lane 5",
+							"meta": [
+								{ "4": "" }
+							],
+							"items": [ 
+								{
+									"type": "nentry",
+									"label": "Lane 5 Part 1",
+									"varname": "fEntry24",
+									"shortname": "Lane_5_Part_1",
+									"address": "/Kick_Back/Steps/Lane_5/Lane_5_Part_1",
+									"index": 144,
+									"meta": [
+										{ "0": "" }
+									],
+									"init": 8738,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 5 Part 2",
+									"varname": "fEntry25",
+									"shortname": "Lane_5_Part_2",
+									"address": "/Kick_Back/Steps/Lane_5/Lane_5_Part_2",
+									"index": 152,
+									"meta": [
+										{ "1": "" }
+									],
+									"init": 8738,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 5 Part 3",
+									"varname": "fEntry26",
+									"shortname": "Lane_5_Part_3",
+									"address": "/Kick_Back/Steps/Lane_5/Lane_5_Part_3",
+									"index": 160,
+									"meta": [
+										{ "2": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 5 Part 4",
+									"varname": "fEntry27",
+									"shortname": "Lane_5_Part_4",
+									"address": "/Kick_Back/Steps/Lane_5/Lane_5_Part_4",
+									"index": 168,
+									"meta": [
+										{ "3": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								}
+							]
+						},
+						{
+							"type": "hgroup",
+							"label": "Lane 6",
+							"meta": [
+								{ "5": "" }
+							],
+							"items": [ 
+								{
+									"type": "nentry",
+									"label": "Lane 6 Part 1",
+									"varname": "fEntry28",
+									"shortname": "Lane_6_Part_1",
+									"address": "/Kick_Back/Steps/Lane_6/Lane_6_Part_1",
+									"index": 176,
+									"meta": [
+										{ "0": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 6 Part 2",
+									"varname": "fEntry29",
+									"shortname": "Lane_6_Part_2",
+									"address": "/Kick_Back/Steps/Lane_6/Lane_6_Part_2",
+									"index": 184,
+									"meta": [
+										{ "1": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 6 Part 3",
+									"varname": "fEntry30",
+									"shortname": "Lane_6_Part_3",
+									"address": "/Kick_Back/Steps/Lane_6/Lane_6_Part_3",
+									"index": 192,
+									"meta": [
+										{ "2": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 6 Part 4",
+									"varname": "fEntry31",
+									"shortname": "Lane_6_Part_4",
+									"address": "/Kick_Back/Steps/Lane_6/Lane_6_Part_4",
+									"index": 200,
+									"meta": [
+										{ "3": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								}
+							]
+						},
+						{
+							"type": "hgroup",
+							"label": "Lane 7",
+							"meta": [
+								{ "6": "" }
+							],
+							"items": [ 
+								{
+									"type": "nentry",
+									"label": "Lane 7 Part 1",
+									"varname": "fEntry32",
+									"shortname": "Lane_7_Part_1",
+									"address": "/Kick_Back/Steps/Lane_7/Lane_7_Part_1",
+									"index": 208,
+									"meta": [
+										{ "0": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 7 Part 2",
+									"varname": "fEntry33",
+									"shortname": "Lane_7_Part_2",
+									"address": "/Kick_Back/Steps/Lane_7/Lane_7_Part_2",
+									"index": 216,
+									"meta": [
+										{ "1": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 7 Part 3",
+									"varname": "fEntry34",
+									"shortname": "Lane_7_Part_3",
+									"address": "/Kick_Back/Steps/Lane_7/Lane_7_Part_3",
+									"index": 224,
+									"meta": [
+										{ "2": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 7 Part 4",
+									"varname": "fEntry35",
+									"shortname": "Lane_7_Part_4",
+									"address": "/Kick_Back/Steps/Lane_7/Lane_7_Part_4",
+									"index": 232,
+									"meta": [
+										{ "3": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								}
+							]
+						},
+						{
+							"type": "hgroup",
+							"label": "Lane 8",
+							"meta": [
+								{ "7": "" }
+							],
+							"items": [ 
+								{
+									"type": "nentry",
+									"label": "Lane 8 Part 1",
+									"varname": "fEntry36",
+									"shortname": "Lane_8_Part_1",
+									"address": "/Kick_Back/Steps/Lane_8/Lane_8_Part_1",
+									"index": 240,
+									"meta": [
+										{ "0": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 8 Part 2",
+									"varname": "fEntry37",
+									"shortname": "Lane_8_Part_2",
+									"address": "/Kick_Back/Steps/Lane_8/Lane_8_Part_2",
+									"index": 248,
+									"meta": [
+										{ "1": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 8 Part 3",
+									"varname": "fEntry38",
+									"shortname": "Lane_8_Part_3",
+									"address": "/Kick_Back/Steps/Lane_8/Lane_8_Part_3",
+									"index": 256,
+									"meta": [
+										{ "2": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 8 Part 4",
+									"varname": "fEntry39",
+									"shortname": "Lane_8_Part_4",
+									"address": "/Kick_Back/Steps/Lane_8/Lane_8_Part_4",
+									"index": 264,
+									"meta": [
+										{ "3": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								}
+							]
+						},
+						{
+							"type": "hgroup",
+							"label": "Lane 9",
+							"meta": [
+								{ "8": "" }
+							],
+							"items": [ 
+								{
+									"type": "nentry",
+									"label": "Lane 9 Part 1",
+									"varname": "fEntry40",
+									"shortname": "Lane_9_Part_1",
+									"address": "/Kick_Back/Steps/Lane_9/Lane_9_Part_1",
+									"index": 272,
+									"meta": [
+										{ "0": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 9 Part 2",
+									"varname": "fEntry41",
+									"shortname": "Lane_9_Part_2",
+									"address": "/Kick_Back/Steps/Lane_9/Lane_9_Part_2",
+									"index": 280,
+									"meta": [
+										{ "1": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 9 Part 3",
+									"varname": "fEntry42",
+									"shortname": "Lane_9_Part_3",
+									"address": "/Kick_Back/Steps/Lane_9/Lane_9_Part_3",
+									"index": 288,
+									"meta": [
+										{ "2": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 9 Part 4",
+									"varname": "fEntry43",
+									"shortname": "Lane_9_Part_4",
+									"address": "/Kick_Back/Steps/Lane_9/Lane_9_Part_4",
+									"index": 296,
+									"meta": [
+										{ "3": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								}
+							]
+						},
+						{
+							"type": "hgroup",
+							"label": "Lane 10",
+							"meta": [
+								{ "9": "" }
+							],
+							"items": [ 
+								{
+									"type": "nentry",
+									"label": "Lane 10 Part 1",
+									"varname": "fEntry44",
+									"shortname": "Lane_10_Part_1",
+									"address": "/Kick_Back/Steps/Lane_10/Lane_10_Part_1",
+									"index": 304,
+									"meta": [
+										{ "0": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 10 Part 2",
+									"varname": "fEntry45",
+									"shortname": "Lane_10_Part_2",
+									"address": "/Kick_Back/Steps/Lane_10/Lane_10_Part_2",
+									"index": 312,
+									"meta": [
+										{ "1": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 10 Part 3",
+									"varname": "fEntry46",
+									"shortname": "Lane_10_Part_3",
+									"address": "/Kick_Back/Steps/Lane_10/Lane_10_Part_3",
+									"index": 320,
+									"meta": [
+										{ "2": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 10 Part 4",
+									"varname": "fEntry47",
+									"shortname": "Lane_10_Part_4",
+									"address": "/Kick_Back/Steps/Lane_10/Lane_10_Part_4",
+									"index": 328,
+									"meta": [
+										{ "3": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								}
+							]
+						},
+						{
+							"type": "hgroup",
+							"label": "Lane 11",
+							"meta": [
+								{ "10": "" }
+							],
+							"items": [ 
+								{
+									"type": "nentry",
+									"label": "Lane 11 Part 1",
+									"varname": "fEntry48",
+									"shortname": "Lane_11_Part_1",
+									"address": "/Kick_Back/Steps/Lane_11/Lane_11_Part_1",
+									"index": 336,
+									"meta": [
+										{ "0": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 11 Part 2",
+									"varname": "fEntry49",
+									"shortname": "Lane_11_Part_2",
+									"address": "/Kick_Back/Steps/Lane_11/Lane_11_Part_2",
+									"index": 344,
+									"meta": [
+										{ "1": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 11 Part 3",
+									"varname": "fEntry50",
+									"shortname": "Lane_11_Part_3",
+									"address": "/Kick_Back/Steps/Lane_11/Lane_11_Part_3",
+									"index": 352,
+									"meta": [
+										{ "2": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 11 Part 4",
+									"varname": "fEntry51",
+									"shortname": "Lane_11_Part_4",
+									"address": "/Kick_Back/Steps/Lane_11/Lane_11_Part_4",
+									"index": 360,
+									"meta": [
+										{ "3": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								}
+							]
+						},
+						{
+							"type": "hgroup",
+							"label": "Lane 12",
+							"meta": [
+								{ "11": "" }
+							],
+							"items": [ 
+								{
+									"type": "nentry",
+									"label": "Lane 12 Part 1",
+									"varname": "fEntry52",
+									"shortname": "Lane_12_Part_1",
+									"address": "/Kick_Back/Steps/Lane_12/Lane_12_Part_1",
+									"index": 368,
+									"meta": [
+										{ "0": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 12 Part 2",
+									"varname": "fEntry53",
+									"shortname": "Lane_12_Part_2",
+									"address": "/Kick_Back/Steps/Lane_12/Lane_12_Part_2",
+									"index": 376,
+									"meta": [
+										{ "1": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 12 Part 3",
+									"varname": "fEntry54",
+									"shortname": "Lane_12_Part_3",
+									"address": "/Kick_Back/Steps/Lane_12/Lane_12_Part_3",
+									"index": 384,
+									"meta": [
+										{ "2": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 12 Part 4",
+									"varname": "fEntry55",
+									"shortname": "Lane_12_Part_4",
+									"address": "/Kick_Back/Steps/Lane_12/Lane_12_Part_4",
+									"index": 392,
+									"meta": [
+										{ "3": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								}
+							]
+						},
+						{
+							"type": "hgroup",
+							"label": "Lane 13",
+							"meta": [
+								{ "12": "" }
+							],
+							"items": [ 
+								{
+									"type": "nentry",
+									"label": "Lane 13 Part 1",
+									"varname": "fEntry56",
+									"shortname": "Lane_13_Part_1",
+									"address": "/Kick_Back/Steps/Lane_13/Lane_13_Part_1",
+									"index": 400,
+									"meta": [
+										{ "0": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 13 Part 2",
+									"varname": "fEntry57",
+									"shortname": "Lane_13_Part_2",
+									"address": "/Kick_Back/Steps/Lane_13/Lane_13_Part_2",
+									"index": 408,
+									"meta": [
+										{ "1": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 13 Part 3",
+									"varname": "fEntry58",
+									"shortname": "Lane_13_Part_3",
+									"address": "/Kick_Back/Steps/Lane_13/Lane_13_Part_3",
+									"index": 416,
+									"meta": [
+										{ "2": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 13 Part 4",
+									"varname": "fEntry59",
+									"shortname": "Lane_13_Part_4",
+									"address": "/Kick_Back/Steps/Lane_13/Lane_13_Part_4",
+									"index": 424,
+									"meta": [
+										{ "3": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								}
+							]
+						},
+						{
+							"type": "hgroup",
+							"label": "Lane 14",
+							"meta": [
+								{ "13": "" }
+							],
+							"items": [ 
+								{
+									"type": "nentry",
+									"label": "Lane 14 Part 1",
+									"varname": "fEntry60",
+									"shortname": "Lane_14_Part_1",
+									"address": "/Kick_Back/Steps/Lane_14/Lane_14_Part_1",
+									"index": 432,
+									"meta": [
+										{ "0": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 14 Part 2",
+									"varname": "fEntry61",
+									"shortname": "Lane_14_Part_2",
+									"address": "/Kick_Back/Steps/Lane_14/Lane_14_Part_2",
+									"index": 440,
+									"meta": [
+										{ "1": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 14 Part 3",
+									"varname": "fEntry62",
+									"shortname": "Lane_14_Part_3",
+									"address": "/Kick_Back/Steps/Lane_14/Lane_14_Part_3",
+									"index": 448,
+									"meta": [
+										{ "2": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 14 Part 4",
+									"varname": "fEntry63",
+									"shortname": "Lane_14_Part_4",
+									"address": "/Kick_Back/Steps/Lane_14/Lane_14_Part_4",
+									"index": 456,
+									"meta": [
+										{ "3": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								}
+							]
+						},
+						{
+							"type": "hgroup",
+							"label": "Lane 15",
+							"meta": [
+								{ "14": "" }
+							],
+							"items": [ 
+								{
+									"type": "nentry",
+									"label": "Lane 15 Part 1",
+									"varname": "fEntry64",
+									"shortname": "Lane_15_Part_1",
+									"address": "/Kick_Back/Steps/Lane_15/Lane_15_Part_1",
+									"index": 464,
+									"meta": [
+										{ "0": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 15 Part 2",
+									"varname": "fEntry65",
+									"shortname": "Lane_15_Part_2",
+									"address": "/Kick_Back/Steps/Lane_15/Lane_15_Part_2",
+									"index": 472,
+									"meta": [
+										{ "1": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 15 Part 3",
+									"varname": "fEntry66",
+									"shortname": "Lane_15_Part_3",
+									"address": "/Kick_Back/Steps/Lane_15/Lane_15_Part_3",
+									"index": 480,
+									"meta": [
+										{ "2": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								},
+								{
+									"type": "nentry",
+									"label": "Lane 15 Part 4",
+									"varname": "fEntry67",
+									"shortname": "Lane_15_Part_4",
+									"address": "/Kick_Back/Steps/Lane_15/Lane_15_Part_4",
+									"index": 488,
+									"meta": [
+										{ "3": "" }
+									],
+									"init": 0,
+									"min": 0,
+									"max": 65535,
+									"step": 1
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

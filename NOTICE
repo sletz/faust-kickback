@@ -1,0 +1,61 @@
+Faust Kickback, a Faust port of Kick Back, Mz808 and KoniSynth
+https://github.com/sletz/faust-kickback
+
+Copyright (C) 2026 Stéphane Letz (GRAME), for the port and what it adds.
+Copyright (C) 2026 chmaha, for Kick Back, the JSFX version of the two others:
+https://github.com/chmaha/DSP-Ports-JSFX
+Original code of the kit 80 by Simon Moscrop (Mz808):
+https://github.com/simozzer/Mz808
+Copyright (C) 2026 @k0n1m4k1 (KoniSynth), for the kits 78 and 66 and for the
+rhythms.
+
+Based on KoniSynth by @k0n1m4k1 - https://github.com/k0n1m4k1/KoniSynth
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License version 3 as published by the
+Free Software Foundation (SPDX: AGPL-3.0-only). It is distributed in the hope
+that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the file
+LICENSE, or https://www.gnu.org/licenses/.
+
+This is a modified version of Kick Back 1.3 (the commit of
+reference/UPSTREAM_COMMIT), and through it of Mz808 and of KoniSynth. It was
+made in December 2026: the signal processing and the sequencer rewritten in Faust
+(dsp/), the rhythms converted (web/rhythms.js, plugin/Rhythms.h), a new plugin
+(plugin/) and a new web page (web/).
+
+KoniSynth has additional terms, under the section 7 of the license. They also
+hold for the versions made from this one:
+
+- the line "Based on KoniSynth by @k0n1m4k1 -
+  https://github.com/k0n1m4k1/KoniSynth" stays in the source code, and in the
+  notices that the program shows: here, at the bottom of the web page and of the
+  plugin;
+- a modified version is marked as such;
+- the name and the logo of KoniSynth are not used as a brand.
+
+The model of the kit 80 follows two papers by Kurt James Werner, Jonathan S. Abel
+and Julius O. Smith: "A Physically-Informed, Circuit-Bendable, Digital Model of
+the Roland TR-808 Bass Drum Circuit" (DAFx-14, 2014) and "The TR-808 Cymbal: a
+Physically-Informed, Circuit-Bendable, Digital Model" (ICMC-SMC 2014). It was
+calibrated, before this port, against the samples of Michael Fischer
+(Technopolis, 1994), none of which is in this repository.
+
+Roland, TR-808, CR-78 and Korg are trademarks of their owners.
+
+make parity downloads DSP-Ports-JSFX and ysfx (Apache License 2.0,
+https://github.com/JoepVanlier/ysfx) to run the original. Neither is in this
+repository, nor in the plugin.
+
+This project is not affiliated with the makers of the instruments that it
+models, nor endorsed by them.
+
+The binaries of the plugin also contain:
+
+- iPlug2, Copyright (C) the iPlug 2 Developers (zlib-like license), with the
+  libraries it includes, among them NanoVG and MetalNanoVG (zlib), RtAudio and
+  RtMidi (MIT): https://github.com/iPlug2/iPlug2
+- the VST3 SDK, Copyright (C) Steinberg Media Technologies GmbH (MIT license).
+  VST is a trademark of Steinberg Media Technologies GmbH.
+- CLAP and clap-helpers, Copyright (C) Alexandre Bique (MIT license).
+- the Roboto font, Copyright (C) Google (Apache License 2.0).

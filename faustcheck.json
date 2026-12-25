@@ -1,0 +1,12 @@
+{
+  "comment": "kickback.dsp is silent without a host: its controls jump together, the ones of the two other programs also one by one",
+  "includes": ["dsp"],
+  "faustprobe": "rust",
+  "cases": [
+    {"dsp": "dsp/kickback.dsp", "options": {"jumps": {"alone": false}}},
+    {"dsp": "dsp/kit80.dsp"},
+    {"dsp": "tests/beat.dsp"}
+  ],
+  "options": {},
+  "baselines": {}
+}

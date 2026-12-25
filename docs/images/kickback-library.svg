@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">The functions and the files of kickback.lib</title>
+  <desc id="desc">The page and the plugin run kickback.dsp, the three kits with their sequencer. kit80.dsp is the first kit for a MIDI keyboard. They call the four environments of the library, that are made of the same envelopes, filters and oscillators.</desc>
+  <style>
+    text { font-size: 13px }
+    .bt { font-size: 16px; font-weight: bold }
+    .t { font-size: 14.5px; font-weight: bold }
+    .rate { font-style: italic }
+    .l { font-size: 12px }
+    .k, .f { font-family: Menlo, Consolas, monospace; font-size: 11.5px }
+    .k { font-weight: bold }
+    .box { stroke-width: 1.2 }
+    .halo { stroke-width: 4; paint-order: stroke }
+    .key { stroke-width: 2.2 }
+    .s { fill: none; stroke-width: 1.8 }
+    .w, .cell, .o { fill: none; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round }
+    .o { stroke-width: 2.8 }
+    .c { fill: none; stroke-width: 1.6; stroke-dasharray: 5 4 }
+    .thin { fill: none; stroke-width: 1 }
+    .steel, .brass, .felt { stroke-width: 1.2 }
+    .ghost { fill: none; stroke-width: 1.4; stroke-dasharray: 5 4 }
+    .page { fill: #ffffff; stroke: #d0d7de }
+    text { fill: #24292f }
+    .quiet, .rate, .l, .f { fill: #57606a }
+    .k { fill: #a35200 }
+    .b1 { fill: #fdf0e2 } .b2 { fill: #e2f3f0 } .b3 { fill: #e6eff9 } .b4 { fill: #f0ebf7 }
+    .box { fill: #ffffff; stroke: #6e7781 }
+    .key { stroke: #24292f }
+    .s, .w, .o { stroke: #24292f }
+    .c, .cell { stroke: #a35200 }
+    .thin { stroke: #57606a }
+    .is { fill: #24292f } .ic { fill: #a35200 }
+    .steel { fill: #9aa5af; stroke: #24292f } .brass { fill: #f08a55; stroke: #24292f }
+    .felt { fill: #c9b8a2; stroke: #24292f } .ghost { stroke: #a35200 } .glow { fill: #ffd998 }
+    .on { fill: #24292f; font-weight: bold } .halo { stroke: #ffffff }
+    @media (prefers-color-scheme: dark) {
+    .page { fill: #0d1117; stroke: #30363d }
+    text { fill: #e6edf3 }
+    .quiet, .rate, .l, .f { fill: #9da7b1 }
+    .k { fill: #ffb238 }
+    .b1 { fill: #33241a } .b2 { fill: #12302c } .b3 { fill: #172536 } .b4 { fill: #271f36 }
+    .box { fill: #161b22; stroke: #6e7681 }
+    .key { stroke: #e6edf3 }
+    .s, .w, .o { stroke: #e6edf3 }
+    .c, .cell { stroke: #ffb238 }
+    .thin { stroke: #9da7b1 }
+    .is { fill: #e6edf3 } .ic { fill: #ffb238 }
+    .steel { fill: #8c96a0; stroke: #e6edf3 } .brass { fill: #ff7a3d; stroke: #e6edf3 }
+    .felt { fill: #8a7965; stroke: #e6edf3 } .ghost { stroke: #ffb238 } .glow { fill: #6b4a10 }
+    .on { fill: #24292f; font-weight: bold } .halo { stroke: #0d1117 }
+    }
+  </style>
+  <defs>
+    <marker id="s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="is"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ic"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="999" height="539" rx="12" class="page"/>
+  <rect x="10" y="10" width="980" height="176" rx="10" class="b1"/>
+  <rect x="10" y="214" width="980" height="94" rx="10" class="b2"/>
+  <rect x="10" y="336" width="980" height="160" rx="10" class="b3"/>
+  <text x="34" y="34" class="bt" text-anchor="start">Programs</text>
+  <rect x="34" y="46" width="220" height="50" rx="7" class="box key"/>
+  <text x="144.0" y="67.5" class="t" text-anchor="middle">Web page</text>
+  <text x="144.0" y="85.5" class="f" text-anchor="middle">web/kick-engine.js</text>
+  <rect x="302" y="46" width="220" height="50" rx="7" class="box key"/>
+  <text x="412.0" y="67.5" class="t" text-anchor="middle">Plugin</text>
+  <text x="412.0" y="85.5" class="f" text-anchor="middle">plugin/KickHost.h</text>
+  <rect x="754" y="46" width="220" height="50" rx="7" class="box"/>
+  <text x="864.0" y="67.5" class="t" text-anchor="middle">Your own</text>
+  <text x="864.0" y="85.5" class="d" text-anchor="middle">one drum, another rhythm ...</text>
+  <rect x="134" y="126" width="288" height="50" rx="7" class="box"/>
+  <text x="278.0" y="147.5" class="t" text-anchor="middle">kickback.dsp</text>
+  <text x="278.0" y="165.5" class="d" text-anchor="middle">the three kits and their sequencer</text>
+  <rect x="484" y="126" width="220" height="50" rx="7" class="box"/>
+  <text x="594.0" y="147.5" class="t" text-anchor="middle">kit80.dsp</text>
+  <text x="594.0" y="165.5" class="d" text-anchor="middle">for MIDI pads</text>
+  <path d="M194 96 L194 126" class="s" marker-end="url(#s)"/>
+  <path d="M362 96 L362 126" class="s" marker-end="url(#s)"/>
+  <text x="34" y="238" class="bt" text-anchor="start">Entry points</text>
+  <text x="974" y="238" class="rate" text-anchor="end">environments</text>
+  <rect x="34" y="246" width="196" height="50" rx="7" class="box key"/>
+  <text x="132.0" y="267.5" class="t" text-anchor="middle">sequencer</text>
+  <text x="132.0" y="285.5" class="d" text-anchor="middle">play, step</text>
+  <rect x="282" y="246" width="196" height="50" rx="7" class="box key"/>
+  <text x="380.0" y="267.5" class="t" text-anchor="middle">kit80</text>
+  <text x="380.0" y="285.5" class="d" text-anchor="middle">play, bass, snare, tom ...</text>
+  <rect x="530" y="246" width="196" height="50" rx="7" class="box key"/>
+  <text x="628.0" y="267.5" class="t" text-anchor="middle">kit78</text>
+  <text x="628.0" y="285.5" class="d" text-anchor="middle">play, bass, claves ...</text>
+  <rect x="778" y="246" width="196" height="50" rx="7" class="box key"/>
+  <text x="876.0" y="267.5" class="t" text-anchor="middle">kit66</text>
+  <text x="876.0" y="285.5" class="d" text-anchor="middle">play, bass, quijada ...</text>
+  <path d="M154 176 L154 246" class="s" marker-end="url(#s)"/>
+  <path d="M330 176 L330 246" class="s" marker-end="url(#s)"/>
+  <path d="M390 176 L390 200 L610 200 L610 246" class="s" marker-end="url(#s)"/>
+  <path d="M610 200 L832 200 L832 246" class="s" marker-end="url(#s)"/>
+  <circle cx="610" cy="200" r="3.2" class="is"/>
+  <path d="M594 176 L594 188 L430 188 L430 246" class="s" marker-end="url(#s)"/>
+  <path d="M876 96 L876 246" class="s" marker-end="url(#s)"/>
+  <text x="34" y="360" class="bt" text-anchor="start">Parts</text>
+  <rect x="34" y="372" width="196" height="104" rx="7" class="box"/>
+  <text x="132.0" y="420.5" class="t" text-anchor="middle">The clock</text>
+  <text x="132.0" y="438.5" class="f" text-anchor="middle">_clock</text>
+  <rect x="282" y="372" width="196" height="104" rx="7" class="box"/>
+  <text x="380.0" y="403.5" class="t" text-anchor="middle">The circuits</text>
+  <text x="380.0" y="421.5" class="f" text-anchor="middle">_pulse, _edges, _envelope</text>
+  <text x="380.0" y="438.5" class="f" text-anchor="middle">_swing, _soft, _metals</text>
+  <text x="380.0" y="455.5" class="f" text-anchor="middle">_glide</text>
+  <rect x="530" y="372" width="196" height="104" rx="7" class="box"/>
+  <text x="628.0" y="412.0" class="t" text-anchor="middle">The hits, the filters</text>
+  <text x="628.0" y="430.0" class="f" text-anchor="middle">_strength, _count, _fall</text>
+  <text x="628.0" y="447.0" class="f" text-anchor="middle">_bandpass, _ringing</text>
+  <rect x="778" y="372" width="196" height="104" rx="7" class="box"/>
+  <text x="876.0" y="412.0" class="t" text-anchor="middle">The sounds that decay</text>
+  <text x="876.0" y="430.0" class="f" text-anchor="middle">_ping, _buzz, _dying</text>
+  <text x="876.0" y="447.0" class="f" text-anchor="middle">_clicks, _jingle</text>
+  <path d="M132 296 L132 372" class="s" marker-end="url(#s)"/>
+  <path d="M380 296 L380 372" class="s" marker-end="url(#s)"/>
+  <path d="M436 296 L436 322 L580 322 L580 372" class="s" marker-end="url(#s)"/>
+  <path d="M628 296 L628 372" class="s" marker-end="url(#s)"/>
+  <path d="M690 296 L690 322 L830 322 L830 372" class="s" marker-end="url(#s)"/>
+  <path d="M904 296 L904 372" class="s" marker-end="url(#s)"/>
+  <path d="M854 296 L854 346 L676 346 L676 372" class="s" marker-end="url(#s)"/>
+  <path d="M34 520 L70 520" class="s" marker-end="url(#s)"/>
+  <text x="78" y="524" class="d" text-anchor="start">calls</text>
+</svg>

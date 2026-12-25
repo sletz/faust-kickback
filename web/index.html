@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12100f">
+<meta name="description" content="Three analog rhythm machines and their sequencer, played in the browser: the Faust port of the JSFX instrument Kick Back.">
+<title>Faust Kickback</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%2312100f'/%3E%3Cpath d='M5 20h5c1-22 5-22 7 0s4 14 6 0 4-8 5 0 2 3 3 0h5' fill='none' stroke='%23ffb238' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Faust Kickback <small>version 0.5.0</small></h1>
+  <span id="status" role="status">Audio is off</span>
+  <a id="source" href="https://github.com/sletz/faust-kickback">GitHub</a>
+  <button id="audio" class="lit">Start audio</button>
+</header>
+<main>
+  <section id="machine">
+    <div id="top">
+      <span>Kit</span><div class="choice" id="kits" role="radiogroup" aria-label="Kit"></div>
+      <p id="about"></p>
+      <div id="output"><div id="meter" role="img" aria-label="Level of the output"><i></i></div><div id="volume"></div></div>
+    </div>
+    <div id="strips"></div>
+  </section>
+  <section id="sequencer">
+    <div id="bar">
+      <button id="play" aria-pressed="false">Play</button>
+      <label><span>Rhythm</span><select id="rhythm"></select></label>
+      <label title="Another rhythm, played at the same time"><span>With</span><select id="layer"></select></label>
+      <label><span>Steps</span><select id="size"></select></label>
+      <div class="group">
+        <button id="clear" title="Empties this rhythm">Clear</button><button id="restore" title="This rhythm as it was at first">Restore</button>
+      </div>
+      <div id="time"></div>
+    </div>
+    <div id="scroll"><div id="grid" role="grid" aria-label="The steps of the rhythm"></div></div>
+  </section>
+  <nav>
+    <button id="demo" aria-pressed="false" title="Plays rhythms of the three kits, and turns the knobs">Demo</button>
+    <button id="midi" aria-pressed="false" title="Plays from a MIDI keyboard or pads">MIDI</button>
+    <button id="velocity" aria-pressed="false" title="Kits 78 and 66: the velocity of a MIDI note is its level. Off: a note is normal, or an accent from 100">Velocity</button>
+    <button id="reset" title="Every knob and every rhythm back to its first place">Reset</button>
+    <button id="panic" title="Stops everything (Escape)">Stop all</button>
+  </nav>
+</main>
+<footer>
+  <p>In the grid a click writes a blow, a second one makes it an <strong>accent</strong>, a third one makes it <strong>soft</strong>, a fourth one takes it away; the mouse that goes on writes the same thing. With the keyboard: the arrows move, <kbd>Enter</kbd> does what a click does. The 29 rhythms can all be changed, and eight more are empty: they stay in this browser. The top of a pad, or <kbd>shift</kbd>, is an accent.</p>
+  <p>Computer keyboard (by position): <kbd>Q</kbd> to <kbd>I</kbd> are the first eight pads and <kbd>A</kbd> to <kbd>K</kbd> the others, <kbd>space</kbd> plays or stops. From <strong>MIDI</strong> the notes are those of the drums of General MIDI, a program change chooses the rhythm, and the controllers 15 to 31, 102 to 105 and 7 are the knobs of the kit 80. A double click puts a knob back to its first place.</p>
+  <p>Nothing is sampled: each sound is a model of its circuit, a resonator, six square waves or some filtered noise. The DSP, sequencer included, is <a href="https://faust.grame.fr">Faust</a> compiled to WebAssembly by faust-rs, a port of Kick Back, in <a href="https://github.com/chmaha/DSP-Ports-JSFX">DSP-Ports-JSFX</a> by chmaha, itself a port of <a href="https://github.com/simozzer/Mz808">Mz808</a> by Simon Moscrop (the kit 80) and of KoniSynth (the kits 78 and 66). It is not affiliated with the makers of the instruments that it models.</p>
+  <p>Based on KoniSynth by @k0n1m4k1 - <a href="https://github.com/k0n1m4k1/KoniSynth">https://github.com/k0n1m4k1/KoniSynth</a>. This is a modified version. Free software under the <a href="https://github.com/sletz/faust-kickback/blob/main/LICENSE">GNU AGPL 3.0</a>, without warranty; the source of this page, the library and the plugin are on <a href="https://github.com/sletz/faust-kickback">GitHub</a>.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
