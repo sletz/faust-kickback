@@ -57,9 +57,8 @@ fi = library("filters.lib");
 //****************************** Internal: the time of a hit ******************************
 // A hit is 0, and for one sample the strength of the blow
 _strength(hit) = ba.sAndH(hit > 0, hit);
-// Samples since the last hit: 1 with it, and very many before the first one
-_count(hit) = loop ~ _ with { loop(n) = ba.if(hit > 0, 1, ba.if(1', min(1 << 30, n + 1), 1 << 30)); };
-_since(hit) = (_count(hit) - 1) / ma.SR;
+// Seconds since the last hit, very many before the first one
+_since(hit) = ba.since(hit) / ma.SR;
 _samples(time) = int(time * ma.SR + 0.5);
 // Is `x` when `set` is 1, and then loses 1/e in `tau` seconds. It ends at 0, and not in the subnormal numbers
 _ended(x) = x * (x > 1e-15);
@@ -81,12 +80,12 @@ _ringing(f, tau) = _awake : fi.svf.bp(f, ma.PI * f * tau);
 
 //****************************** Internal: the circuits of kit80 ******************************
 // A knob that somebody turns, without a click. It starts at its place, and not at 0
-_glide(x) = loop ~ _ with { loop(y) = ba.if(1', y + (1 - ba.tau2pole(0.005)) * (x - y), x); };
+_glide(x) = si.smoothFrom(x, ba.tau2pole(0.005), x);
 // A level that is even to the ear; a value between two others, by equal ratios
 _taper(x) = x * x;
 _between(low, high, x) = low * pow(high / low, x);
 // The pulse that strikes the circuits: a millisecond
-_pulse(hit) = _strength(hit) * (_count(hit) <= _samples(0.001));
+_pulse(hit) = _strength(hit) * (ba.since(hit) < _samples(0.001));
 // What a capacitor and a diode make of it: its two edges, the second one weaker
 _edges(tau, p) = s * ba.if(s >= 0, 1, 0.15) with { s = p - 0.7 * _lag(tau, p); };
 // Follows the pulse in 0.1 ms, then falls
@@ -267,7 +266,7 @@ kit80 = environment {
   clap(hit, maracas) = ba.if(other, shaken, hands) with {
     blow = _either(hit, maracas);
     other = _second(hit, maracas);
-    n = _count(blow);
+    n = ba.since(blow) + 1;
     h = _strength(blow);
     // `burst`: three blows, one every 11 ms, each of 3 ms; `tail`: the last hand, after 29 ms, in two parts, one short and one long: the
     // room
@@ -305,7 +304,7 @@ kit80 = environment {
     sound = _metals : _bandpass(11940, 1.062) : _swing(3.182, _envelope(ba.if(other, _between(0.05795, 0.2782, pow(openDecay, 0.3717)), 0.01766), _pulse(blow)));
     short = sound * (1 - other) : _highpass(8939, 1.047) : *(0.7992);
     ringing = sound * other : _highpass(6820, 1.21) : *(0.6891 * held);
-    held = \(g).(ba.if(blow > 0, 1, ba.if(_count(blow) <= _samples(0.05308 + 0.51472 * pow(openDecay, 1.015)), g, g * ba.tau2pole(0.0162))) : _ended) ~ _;
+    held = \(g).(ba.if(blow > 0, 1, ba.if(ba.since(blow) < _samples(0.05308 + 0.51472 * pow(openDecay, 1.015)), g, g * ba.tau2pole(0.0162))) : _ended) ~ _;
   };
 };
 

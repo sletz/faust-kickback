@@ -40,7 +40,7 @@ help:
 	  '  make plugin-test   Load the CLAP and play it as a host does (macOS)' \
 	  '  make rhythms       Rewrite web/rhythms.js and plugin/Rhythms.h from the JSFX' '' \
 	  'DSPPORTS=DIR for parity and rhythms: a checkout of DSP-Ports-JSFX (default: downloaded to build/kick-jsfx).' \
-	  'Needs faust-rs 0.10, faustprobe, Node 18; for make web wasm-opt (binaryen); for make cpp the headers of' \
+	  'Needs faust-rs 0.10, the Faust libraries 2.89, faustprobe, Node 18; for make web wasm-opt (binaryen); for make cpp the headers of' \
 	  'faust; for the plugin CMake and a C++20 compiler; for check-robust: python3 -m pip install faustcheck'
 
 check:
